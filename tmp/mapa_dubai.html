@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700;800&family=Open+Sans:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;height:100%;background:#FAF6EF}#m{position:absolute;inset:0}
+.leaflet-tooltip.lab{background:#fff;border:2px solid var(--c);border-radius:8px;font:700 15px 'Open Sans';color:#222;padding:3px 8px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.leaflet-tooltip.lab b{color:var(--c)}
+#t{position:absolute;top:18px;left:22px;z-index:999;background:rgba(250,246,239,.95);padding:14px 20px;border-radius:12px;border-left:6px solid #C6A661;font-family:Raleway;max-width:520px}
+#t h1{margin:0;font-size:26px;color:#222}#t p{margin:4px 0 0;font:600 14px 'Open Sans';color:#555}
+#l{position:absolute;bottom:22px;left:22px;z-index:999;background:rgba(250,246,239,.95);padding:12px 18px;border-radius:12px;font:700 15px 'Open Sans';color:#222}
+#l div{display:flex;align-items:center;gap:8px;margin:4px 0}#l i{width:16px;height:16px;border-radius:50%;display:inline-block}
+#s{position:absolute;bottom:22px;right:22px;z-index:999;background:rgba(250,246,239,.95);padding:8px 14px;border-radius:10px;font:600 12px 'Open Sans';color:#555;text-align:right}
+.leaflet-control-attribution{font-size:10px}</style></head><body><div id=m></div>
+<div id=t><h1>Rentabilidad bruta media por zona en Dubái</h1><p>Pisos · Informe de ventas de Bayut, primer semestre de 2026</p></div>
+<div id=l><div><i style="background:#C0392B"></i>Zonas exclusivas</div><div><i style="background:#E67E22"></i>Gama media</div><div><i style="background:#27AE60"></i>Zonas asequibles</div></div>
+<div id=s>Pi Homes Real Estate<br>Medias con precios publicados en Bayut</div>
+<script>
+const m=L.map('m',{zoomControl:false,attributionControl:true}).setView([25.08,55.26],11);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',maxZoom:19}).addTo(m);
+const Z=[["Palm Jumeirah",25.1124,55.139,"4,48 %","#C0392B","left"],
+["Downtown Dubai",25.1935,55.28,"5,46 %","#C0392B","top"],
+["Dubai Marina",25.0806,55.1398,"5,88 %","#C0392B","left"],
+["Dubai Hills Estate",25.1156,55.2682,"6,30 %","#C0392B","left"],
+["Business Bay",25.1816,55.2715,"6,29 %","#E67E22","left"],
+["Arjan",25.0611,55.2377,"7,10 %","#E67E22","right"],
+["JVC",25.0609,55.2088,"7,15 %","#E67E22","top"],
+["Town Square",25.0043,55.2926,"7,45 %","#E67E22","right"],
+["Al Furjan",25.0252,55.1459,"7,69 %","#E67E22","bottom"],
+["Dubai South",24.9114,55.1176,"7,24 %","#27AE60","right"],
+["Dubai Sports City",25.0418,55.2194,"8,12 %","#27AE60","bottom"],
+["Dubai Silicon Oasis",25.1238,55.3821,"8,23 %","#27AE60","right"],
+["International City",25.1675,55.4086,"8,79 %","#27AE60","right"],
+["Discovery Gardens",25.039,55.1445,"9,06 %","#27AE60","left"]];
+const g=[];Z.forEach(z=>{const c=L.circleMarker([z[1],z[2]],{radius:11,color:'#fff',weight:3,fillColor:z[4],fillOpacity:1}).addTo(m);
+c.bindTooltip(`${z[0]} <b>${z[3]}</b>`,{permanent:true,direction:z[5],className:'lab',offset:z[5]=='left'?[-10,0]:z[5]=='right'?[10,0]:z[5]=='top'?[0,-10]:[0,10]});
+c.getTooltip().getElement&&0; g.push([z[1],z[2]]);});
+m.fitBounds(g,{padding:[120,170]});
+setTimeout(()=>document.querySelectorAll('.leaflet-tooltip.lab').forEach((e,i)=>e.style.setProperty('--c',Z[i][4])),500);
+</script></body></html>
